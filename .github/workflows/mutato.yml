@@ -17,4 +17,11 @@ jobs:
         with:
           dotnet-version: 10.x.x
       - name: Run Mutato
-        run: dnx -y dotnet-mutato 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+        run: dnx -y dotnet-mutato --html .mutato/reports/report.html 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          path: .mutato/reports/report.html
+          archive: false
+          if-no-files-found: warn
