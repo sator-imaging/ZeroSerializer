@@ -1,0 +1,20 @@
+name: Mutato
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  mutato:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          dotnet-version: 10.x.x
+      - name: Run Mutato
+        run: dnx -y dotnet-mutato 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
